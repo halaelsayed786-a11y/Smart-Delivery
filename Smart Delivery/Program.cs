@@ -16,8 +16,66 @@ class Program
         Console.WriteLine("PART B: Assignment 03 - Smart Delivery Management System");
         Console.WriteLine("##########################################");
         RunAssignment03();
+        Console.WriteLine();
+        Console.WriteLine("##########################################");
+        Console.WriteLine("PART C: Assignment 04 - Abstraction & Interfaces");
+        Console.WriteLine("##########################################");
 
         Console.ReadKey();
+    }
+
+    static void RunAssignment04()
+    {
+        // a, b, c
+        StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, "10 Nile St", "Cairo");
+        ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, 30, "5 Tahrir Sq", "Giza");
+        InternationalShipment international = new InternationalShipment("SH003", "Television", 8, 120, "Germany", 100, "Hauptstrasse 1", "Berlin");
+
+        // d. Add all shipments
+        DeliveryCenter center = new DeliveryCenter();
+        center.Driver = new Driver(1, "Ahmed Mohamed", "01000000000");
+        center.AddShipment(standard);
+        center.AddShipment(express);
+        center.AddShipment(international);
+
+        // e. Print all shipment details
+        center.PrintAllShipments();
+
+        // f. Tracking status of every shipment
+        Console.WriteLine("Tracking Status");
+        center.PrintTrackingStatuses();
+        Console.WriteLine("==========================================");
+
+        // g. Insurance cost of every shipment
+        Console.WriteLine("Insurance");
+        for (int i = 0; i < center.Count; i++)
+        {
+            if (center[i] is IInsurable insurable)
+                DeliveryReport.PrintInsurance(insurable);
+        }
+        Console.WriteLine("==========================================");
+
+        // h. ITrackable[] array
+        Console.WriteLine("ITrackable[] Array");
+        ITrackable[] trackables = { standard, express, international };
+        foreach (ITrackable t in trackables)
+        {
+            DeliveryReport.PrintShipment(t);
+        }
+        Console.WriteLine("==========================================");
+
+        // i. IInsurable[] array
+        Console.WriteLine("IInsurable[] Array");
+        IInsurable[] insurables = { standard, express, international };
+        foreach (IInsurable ins in insurables)
+        {
+            DeliveryReport.PrintInsurance(ins);
+        }
+        Console.WriteLine("==========================================");
+
+        Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
+
+        // Shipment s = new Shipment(...);   // ERROR: cannot create an instance of an abstract class
     }
 
     // Previous homework, kept exactly as submitted
@@ -190,7 +248,7 @@ class Program
         Console.WriteLine($"Original Weight : {standard.Weight} KG");
         standard.UpdateWeight(5);
         Console.WriteLine($"Updated Weight : {standard.Weight} KG");
-        standard.UpdateWeight(5, 0.5);
+        standard.UpdateWeight(5, 0.5m);
         Console.WriteLine($"Updated Weight After Packing : {standard.Weight} KG");
         Console.WriteLine();
         Console.WriteLine("==========================================");
@@ -223,4 +281,6 @@ class Program
         // class SuperPriority : PriorityInternationalShipment
         // { public override void GenerateCustomsReport() { } }   // ERROR: sealed method
     }
+
+
 }

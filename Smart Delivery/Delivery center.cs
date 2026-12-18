@@ -114,5 +114,13 @@
             Console.WriteLine();
             Console.WriteLine("==========================================");
         }
+
+        public void PrintTrackingStatuses()
+        {
+            for (int i = 0; i < _count; i++)
+            {
+                if (_shipments[i] is ITrackable trackable)
+                    DeliveryReport.PrintShipment(trackable);
+            }
+        }  }
     }
-}
